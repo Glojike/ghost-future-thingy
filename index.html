@@ -5,68 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Truth</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, sans-serif; background: #121410; color: #e8e6e1; padding: 16px; }
-  #game { max-width: 640px; margin: auto; text-align: center; }
-  h1 { font-size: 2.4rem; margin: 40px 0 12px; font-family: Georgia, serif; }
-  h2 { margin: 8px 0 12px; }
-  h3 { font-size: 1rem; color: #d9b56c; margin-bottom: 14px; }
-  p { margin-bottom: 20px; color: #aaa; }
-  button, select { font: inherit; background: #1b1b1f; color: #eee; border: 1px solid #3a3a40; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
-  button:hover { border-color: #d9b56c; }
-  .box { background: #1d1f1b; border: 1px solid #3a3d36; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  #text-box { background: #1d1f1b; border: 1px solid #3a3d36; border-radius: 12px; padding: 16px; margin-bottom: 6px; min-height: 110px; line-height: 1.6; white-space: pre-wrap; text-align: left; }
-  #hint { font-size: .85rem; min-height: 20px; margin-bottom: 10px; }
-  #arrows { display: grid; grid-template-columns: repeat(3, 96px); gap: 8px; justify-content: center; }
-  #arrows button { height: auto; background: none; border: 0; color: #aaa; font-size: .75rem; padding: 4px; }
-  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 42px; margin-bottom: 8px; }
-  .row button.selected { background: #d9b56c; color: #000; }
-  #message { min-height: 24px; color: #d9b56c; margin: 12px 0; text-align: center; font-weight: bold; }
-  .top { display: flex; justify-content: space-between; align-items: center; text-align: left; }
-  #who { border: 1px solid #3a3a40; border-radius: 6px; padding: 6px 14px; color: #999; }
-  #arrows svg { display: block; width: 46px; height: 46px; margin: 0 auto 2px; fill: none; stroke: #e8e6e1; stroke-width: 7; stroke-linejoin: round; }
-  #arrows button:hover svg { stroke: #d9b56c; fill: #d9b56c44; }
-  #music { font-size: .85rem; margin-bottom: 12px; }
-  #title-screen { padding-top: 70px; }
-  #title-screen h1 { font: 2.8rem Georgia, serif; }
-  #title-screen select { margin: 0 6px 12px 0; }
-  #thought { border-left: 3px solid #6b6f62; background: #1a1c18; padding: 12px 16px; margin-bottom: 14px; text-align: left; font-style: italic; color: #b9b8a8; }
-  #combine { border: 2px solid #d9b56c; color: #f0d79a; }
-  #examine { border: 2px dashed #8fb3c9; color: #bcd8ea; }
-  #next-btn { margin-top: 20px; background: #d9b56c; color: #121410; font-weight: bold; border: none; }
-  #next-btn:hover { background: #f0d79a; }
-
-  /* Letter UI Styles */
-  #letter-container {
-    display: none;
-    background: #fdf6e3;
-    background-image: repeating-linear-gradient(#fdf6e3, #fdf6e3 31px, #a8d5ba 31px, #a8d5ba 32px);
-    color: #2c241b;
-    padding: 40px 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
-    font-family: 'Georgia', 'Times New Roman', serif;
-    font-size: 1.1rem;
-    line-height: 32px;
-    margin: 20px auto;
-    max-width: 600px;
-    text-align: left;
-    white-space: pre-wrap;
-    border: 1px solid #e6dcc3;
-  }
-  #letter-container h2 {
-    color: #5c4a3d;
-    font-size: 1.4rem;
-    margin-bottom: 16px;
-    text-align: center;
-    border-bottom: 2px solid #a8d5ba;
-    padding-bottom: 8px;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #121410; color: #e8e6e1; padding: 16px; }
+#game { max-width: 640px; margin: auto; text-align: center; }
+h1 { font-size: 2.4rem; margin: 40px 0 12px; font-family: Georgia, serif; }
+h2 { margin: 8px 0 12px; }
+h3 { font-size: 1rem; color: #d9b56c; margin-bottom: 14px; }
+p { margin-bottom: 20px; color: #aaa; }
+button, select { font: inherit; background: #1b1b1f; color: #eee; border: 1px solid #3a3a40; border-radius: 8px; padding: 10px 16px; cursor: pointer; }
+button:hover { border-color: #d9b56c; }
+.box, #text-box { background: #1d1f1b; border: 1px solid #3a3d36; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+#text-box { margin-bottom: 6px; min-height: 110px; line-height: 1.6; white-space: pre-wrap; text-align: left; }
+#arrows { display: grid; grid-template-columns: repeat(3, 96px); gap: 8px; justify-content: center; }
+#arrows button { background: none; border: 0; color: #aaa; font-size: .75rem; padding: 4px; }
+#arrows svg { display: block; width: 46px; height: 46px; margin: 0 auto 2px; fill: none; stroke: #e8e6e1; stroke-width: 7; stroke-linejoin: round; }
+#arrows button:hover svg { stroke: #d9b56c; fill: #d9b56c44; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 42px; margin-bottom: 8px; }
+.row button.selected { background: #d9b56c; color: #000; }
+#message { min-height: 24px; color: #d9b56c; margin: 12px 0; font-weight: bold; }
+.top { display: flex; justify-content: space-between; align-items: center; text-align: left; }
+#who { border: 1px solid #3a3a40; border-radius: 6px; padding: 6px 14px; color: #999; }
+#music { font-size: .85rem; margin-bottom: 12px; }
+#title-screen { padding-top: 70px; }
+#title-screen h1 { font: 2.8rem Georgia, serif; }
+#title-screen select { margin: 0 6px 12px 0; }
+#thought { border-left: 3px solid #6b6f62; background: #1a1c18; padding: 12px 16px; margin-bottom: 14px; text-align: left; font-style: italic; color: #b9b8a8; }
+#combine { border: 2px solid #d9b56c; color: #f0d79a; }
+#examine { border: 2px dashed #8fb3c9; color: #bcd8ea; }
+#next-btn { margin-top: 20px; background: #d9b56c; color: #121410; font-weight: bold; border: none; }
+#next-btn:hover { background: #f0d79a; }
+#letter-container { display: none; background: #fdf6e3 repeating-linear-gradient(#fdf6e3, #fdf6e3 31px, #a8d5ba 31px, #a8d5ba 32px); color: #2c241b; padding: 40px 30px; border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,.4); font: 1.1rem/32px Georgia, 'Times New Roman', serif; margin: 20px auto; max-width: 600px; text-align: left; white-space: pre-wrap; border: 1px solid #e6dcc3; }
+#letter-container h2 { color: #5c4a3d; font-size: 1.4rem; margin-bottom: 16px; text-align: center; border-bottom: 2px solid #a8d5ba; padding-bottom: 8px; }
 </style>
 </head>
 <body>
 <div id="game">
-
   <div id="title-screen">
     <h1>The Truth</h1>
     <p>pls guys pick YOUR name there's something cool at the end for each of you</p>
@@ -76,20 +49,13 @@
     </select>
     <button onclick="startGame()">Start?</button>
   </div>
-
   <div id="game-screen" hidden>
     <div class="top"><h2 id="location-name"></h2><span id="who"></span></div>
     <div id="text-box"></div>
     <div id="thought" hidden></div>
     <div id="things" class="row"></div>
-
-    <div id="map" class="box">
-      <h3 id="map-title"></h3>
-      <div id="arrows"></div>
-    </div>
-
+    <div id="map" class="box"><h3 id="map-title"></h3><div id="arrows"></div></div>
     <p id="message"></p>
-
     <div class="box" id="inv-box">
       <h3>Inventory</h3>
       <div id="inv-slots" class="row"></div>
@@ -101,35 +67,37 @@
     <button id="music" onclick="toggleMusic()">Music: on</button>
     <button id="next-btn" hidden onclick="advanceEnding()">Next</button>
   </div>
-
-  <div id="letter-container">
-    <h2 id="letter-title"></h2>
-    <div id="letter-text"></div>
-  </div>
+  <div id="letter-container"><h2 id="letter-title"></h2><div id="letter-text"></div></div>
 </div>
 
 <script>
-let currentChar = "Cob", currentRoom = "start";
-let inventory = [], selected = [], gameEnded = false;
-let itemUses = {}; 
+const LETTERS = {
+  "Cob": "Hello Cob. I may not say this much, but I treasure you and everyone else with all my heart no matter the time. Y'know it's kinda crazy that we have never argued over anything bad... I think anyways lol. All our arguments were on games.\nRight, as I was saying. Everyone is in my treasure cove of memories fr fr. I value our friendship a lot and you as a person. I am grateful for our meeting to make such great memories with everyone else. Idk what else to say but this lowkey my first time trying smthn like this. It always makes me happy when I hear your stories too.\nAnyways, I don't say this enough, my life is better because you're in it. I can't imagine stuff without sometimes, I had these thoughts a couple times lol. ALRIGHT BYE TWIN TWINION RINGS (I hope you got the message of being in the past present and future..) i cant write emojis here cuz it shows weird text, lotta hearts, fire, sprinkles, donuts, and motor flame",
+  "Dande": "Hey dande how's it going with your life? We used to play so much when we were little then life changed. But that doesn't mean our friendship deteriorates. I value our friendship so much, i dont think i say this often, but thank you for being in my life. You and the others are the shining rays that always make my day. The days on where I was sad (i don't vent but there were days i was sad but hearing your guys' voices remove it all), the days i were happy, and neutral or whatever... erm yeah. As I was saying. You're an amazing person. It's a gift to have you and everyone else. Thank you. (not that good at writing heartwarming messages... :sob:) anyways, i hope you got the message of the past present future thing!! no hints you can interpret it the way you want",
+  "Eshav": "Heyy eshav, I usually don't say this or never at all, but I cherish you and each and one of my memories. Even the ones I forgot, maybe. Our friendship is something I greatly value and you as a person. I always think of that day we met in that game. You are the anchor to me meeting everyone else. I can't imagine my life without you and the others. Just know you're always an important person in my heart (no homo)\nIt's crazy to think, but, I don't think we've argued seriously and had a breakup!!!!!! Isn't that awesome!!!\nAnyways lol, thank you for taking the time or thank you for making me expect great memories every time i wake up as a kid to play games. I hope you got the message of being in the past present and future.. not giving any hints u can interpret it",
+  "Dhomei": "Ay big dawg. I don't say this enough, but I should. Out of everyone, you're the person I have the most things in common. Our friendship is of top quality, something you find in dreams for other people. I cherish you very much (no homo twin). And the only person who'd compete with me as much as you want in games. Wonderful memories were made. The workouts we've done for motivation and allat stuff bro, it was all us. Like the fire to inspire. I don't show as much as I act. I am glad you're in my life. I wish you the best in everything. I hope you got the message of being in the past present and future. not giving any hints u can interpret it. Aight big dawg, peace out",
+  "Dylan": "Wassup dyl do. Nah I'm playing. Anyways, Dylan I do not say this often, and this will be the first time I'm also saying this hehe. You are like a rare artifact. Our bond grows even if we don't play together. This is a special friendship (no homo im straight). Our friendship is of UTMOST value. The bedwars sessions we've played, brawl stars, and doodle world battles are something I used to look forward to everyday. That brang a lot of light in my life, not many people have friends that can play everyday. And boy am I glad to have everyone and the opportunities for everything great and amazing memories. It's a big deal, and I truly love you guys. Lowkey I hope you get the message of being in the past present, and future. not giving any hints u can interpret it (as you can see.. i am not used to writing shit like this)",
+  "Hannah": "Hey twin, I don't say this at all, or I don't say this often... lowkey one of the two. We've had our differences, our ups and downs, but in the end our friendship is of utmost significance and stands strong. No idea how, but I am glad it did. You are now the person I talk to the most out of anyone, I value a lot and our friendship more than I show (i think). The memories we've made, the games we've played, the conversations we've had, I'm glad we made them all whether negative.. (i THINK) and positive!!!!! Man am I glad to have you and everyone else. It's truly a gift. Right so, i cant write emojis here cuz it shows weird text 3 hearts sparkles cupcakes and rainbows. I hope you get the message of being in the past present, and future. not giving any hints u can interpret it",
+  "Cheesy eg": "hey eg, I know we haven't been friends for a long time, but I value our friendship a lot more than I show. While we may not be as close as the others, I still value on the same level as them (i am THAT open to you idk how you're just awesome like that) As I was saying, the memories we have may not be much but just know they're very welcome to stay in my brain fr fr!! (if i dont forget) and that i am always here to talk to you! lots of heart emojis cat emojis insert (i cant put emojis for some reason) you're of high priority to me.. :eyes: aight love you twin (you got the message of the past present future? :eyes:)"
+};
 
+let currentChar = "Cob", currentRoom = "start";
+let inventory = [], selected = [];
+const itemUses = {};
 const MAX_USES = {
-  "Jar of something sticky": 4, 
-  "Elegant key": Infinity,
-  "Shovel": Infinity,
-  "Bucket": Infinity
+  "Jar of something sticky": Infinity, "Elegant key": Infinity, "Shovel": Infinity,
+  "Bucket": Infinity, "Working flashlight": Infinity, "music box": Infinity,
+  "Crystal shard": Infinity, "Long vine": Infinity, "Sticky key": Infinity, "Glowing crystal": Infinity, "Grappling shovel": Infinity
 };
 
 const $ = id => document.getElementById(id);
 const think = t => { $("thought").textContent = t; $("thought").hidden = !t; };
 const setMsg = t => t.startsWith("You think") || t.startsWith("...") ? think(t) : $("message").textContent = t;
-
 const flags = {}, clicks = {}, visited = {};
 
 const THOUGHTS = {
   start: "heh, kev wouldn't mind if i peek at some stuff right. oh well time to get shmoooovin. when lost, we always go left!!",
-  side: "...",
-  shack: "...",
+  side: "...", shack: "...",
   notes: "ah that looks like kev's handwriting",
   cave: "brrrr brrr brrrr cold shiver me spine",
   vines: "man i hate these vines they're annoying and won't budge!",
@@ -156,23 +124,24 @@ const rooms = {
     { north: ["notes"], west: ["side"], east: ["eerie"] }),
   eerie: R("Deep Forest", "Eerie Path", "The path grows narrower, and the branches seem to reach out and be very mean because they want to scratch you. Silence here is loud.", { north: ["gate"], south: ["start"] }),
   gate: R("Deep Forest", "Locked Gate", "A tall iron gate blocks the path completely. The lock is ancient, rusted, and covered in thick green moss.", { south: ["eerie"] },
-    [["Special lock", { need: ["Extravagant Key"], no: "Huh, the lock is quite special.", flag: "gate", say: "The lock clicks open. Behind the gate is a quiet bench with random letters scratched on 7 trees?" }]]),
+    [["Special lock", { need: ["Extravagant Key"], no: "Huh, the lock is quite special.", end: true }]]),
   side: R("Deep Forest", "Side Path", "east west, kevin is the best. oh right, so we got a cave on the left and a thingy majiggy shack on the right", { east: ["shack"], south: ["start"],
     west: ["cave", "Working flashlight", "I'm not going in there without a flashlight"] }),
   shack: R("Deep Forest", "Shack", "Everything is rotting here. Inside, a dusty shelf holds conveniently placed items near a cave.", { south: ["side"] },
-    [["Flashlight", { give: ["Empty flashlight"], say: "Grabbed the flashlight. You check it, it's empty." }], 
-     ["Batteries", { give: ["Batteries"], say: "Found some batteries scattered around. They are heavy enough to have power left." }], 
+    [["Flashlight", { give: ["Empty flashlight"], say: "Grabbed the flashlight. You check it, it's empty." }],
+     ["Batteries", { give: ["Batteries"], say: "Found some batteries scattered around. They are heavy enough to have power left." }],
      ["Locked chest", { need: ["Shovel"], no: "its locked tight and has no lock? ig imma need smthn to pry it i think", give: ["Rusty Key"], say: "You jam the shovel under the lid and heave. It pops open! Inside is a Rusty Key." }]]),
   notes: R("Deep Forest", "Note Trees", "You walk forward and find trees covered in little notes. The wind makes them rustle. Every single one says \"go back twin its not safe >:(\" in messy cursive", { north: ["grave"], south: ["start"] }),
   grave: R("Deep Forest", "Graveyard", "Blah blah blah rich environment type shift. Graveyard! Tiny graves and one big grave.", { west: ["vines"], east: ["crystal"], south: ["notes"] },
-    [["Shovel", { give: ["Shovel"], say: "Rusty shovel picked up!" }], 
-     ["Sticky bottle", { give: ["Jar of something sticky"], say: "A bottle of thick clear goo. Yuck." }],
+    [["Shovel", { give: ["Shovel"], say: "Rusty shovel picked up!" }],
+     ["Sticky bottle", { give: ["Jar of something sticky"], say: "A bottle of thick clear goo. Yuck. Looks like enough for 4 uses." }],
      ["Big grave", { need: ["Sticky shovel"], no: "Where is this dirt magically coming from to cover the depths of this grave?", give: ["Torn photograph"], say: "You dig it up! A small box with a torn blurry photograph inside.", think: "huh idk why i'm diggin this up" }]]),
   cave: R("Echoing Caves", "Cave Mouth", "Cold air rushes from the dark paths that lie ahead. You hear the echoing drips of water from deep inside.", { northwest: ["dead"], west: ["force"], east: ["bucket"], south: ["side"] }),
   dead: R("Echoing Caves", "Dead End", "Dead end. Turn back and be a goood booyyy... nah i'm playing, or AM I?", { south: ["cave"] }),
   force: R("Echoing Caves", "Invisible Wall", "You feel the inability to push forward. There is nothing in the path ahead, so why? Might need an item to be allowed to pass through? Not sure.", { south: ["cave"], north: ["meadow", "calm", "An invisible force pushes you back. It seems restless."] },
     [["Soothe the force", { need: ["music box"], no: "Can't pass through. For now.", flag: "calm", say: "A tune plays. Its soothing. You now have the ability to walk forward!" }]]),
-  bucket: R("Echoing Caves", "Damp Tunnel", "Eugh, its pretty muddy in here. Water runs down the walls, collecting in small puddles. A rust metal bucket sits near the edge.", { west: ["deep"], east: ["fork"], south: ["cave"] }, [["Bucket", { give: ["Bucket"], say: "This bucket could be useful, into my subspace inventory you go!" }]]),
+  bucket: R("Echoing Caves", "Damp Tunnel", "Eugh, its pretty muddy in here. Water runs down the walls, collecting in small puddles. A rust metal bucket sits near the edge.", { west: ["deep"], east: ["fork"], south: ["cave"] },
+    [["Bucket", { give: ["Bucket"], say: "This bucket could be useful, into my subspace inventory you go!" }]]),
   deep: R("Echoing Caves", "Narrow Crawl", "You crawl into the small opening because you definitely had that cave diver in you. The rocks press against your back.", { south: ["bucket"] },
     [["Keep crawling", { clicks: 4, give: ["Elegant key"], say: "That's one elegant looking key right there." }]]),
   fork: R("Echoing Caves", "Fork", "The tunnel splits into two dark holes. The area here smells like old dirt.", { west: ["dead2"], east: ["drip"], south: ["bucket"] }),
@@ -182,16 +151,18 @@ const rooms = {
     { south: ["grave"], north: ["bouncy", "cleared", "Vines block the way."], east: ["tree", "cleared", "Vines block the way."] },
     [["Move the vines", { clicks: 3, give: ["Long vine"], flag: "cleared", say: "You rip the vines down! But one vine catches your eye cuz it useful fr", think: "Wait, this seems kinda useful. Good looking rope right there." }]]),
   bouncy: R("Vine Forest", "Bouncy House", "A bright yellow and red bouncy house sits in a clearing. It looks brand new, which is super weird for a dark forest.", { south: ["vines"] },
-    [["Door", { say: "Locked", think: "got my hopes up.." }], ["Roof", { need: ["Grappling shovel"], no: "Something is up there, too high to reach.", say: "You hook down a party hat. Priceless." }]]),
+    [["Door", { say: "Locked", think: "got my hopes up.." }], ["Roof", { need: ["Grappling shovel"], no: "Something is up there, too high to reach.", give: ["Party hat"], say: "You hook down a party hat. Priceless." }]]),
   tree: R("Vine Forest", "Big Chunky Tree", "The trunk of this tree is fricking WIDER than a house bro. Oh hey a tree", { south: ["vines"], north: ["living"] }),
   living: R("Treehouse", "Living Room", "The treehouse is warm and smells like wood. A small rug covers the floor, and doors lead to different rooms.",
     { south: ["tree"], west: ["bed"], east: ["kitchen"], north: ["attic", "Elegant key", "The attic hatch needs an elegant key."], northeast: ["locked", "Sticky key", "Locked. The keyhole is broken and loose."] },
     [["Ribbon", { give: ["Soft ribbon"], say: "the ribbon has a.. man its completely out of place. Soft pale blue if you're wondering btw" }]]),
-  bed: R("Treehouse", "Bedroom", "A small bed with messy blue sheets takes up most of the room. A window looks out into the dark forest.", { south: ["living"] }, [["Music box", { give: ["Locked music box"], say: "Found a music box. You try to open, but it is locked tight." }]]),
-  kitchen: R("Treehouse", "Kitchen", "A tiny kitchen with a small fridge. The counters are covered in crumbs and old wrappers.", { south: ["living"] }, [["Fridge note", { give: ["Old letter"], say: "Found an old letter fragment? W-huh?" }]]),
+  bed: R("Treehouse", "Bedroom", "A small bed with messy blue sheets takes up most of the room. A window looks out into the dark forest.", { south: ["living"] },
+    [["Music box", { give: ["Locked music box"], say: "Found a music box. You try to open, but it is locked tight." }]]),
+  kitchen: R("Treehouse", "Kitchen", "A tiny kitchen with a small fridge. The counters are covered in crumbs and old wrappers.", { south: ["living"] },
+    [["Fridge note", { give: ["Old letter"], say: "Found an old letter fragment? W-huh?" }]]),
   locked: R("Treehouse", "Locked Room", "The walls of this room are covered in crayon drawings. Most of them are just scribbles, but some look like maps.", { south: ["living"] }),
   attic: R("Treehouse", "Attic", "Wow the attic is... alright I guess. The only thing cool about it is how high up the roof.. is? You can barely see it.", { south: ["living"] },
-    [["Search the rafters", { need: ["Lighted rope"], no: "Something is glowing up there. I could use something long or climb up there if I had anything.", give: ["Crystal shard"], say: "Found crystal shard! di-di-ding di-ding!" }]]),
+    [["Search the rafters", { need: ["Grappling shovel"], no: "Something is glowing up there. I could use something long or climb up there if I had anything.", give: ["Crystal shard"], say: "Found crystal shard! di-di-ding di-ding!" }]]),
   crystal: R("Crystal Caves", "Mirror Hall", "So crystallic. So metallic. So beautiful and magnificent. Everything is gleaming! The cave walls are made of glass? That isn't transparent? Prolly dark glass. Your shadow looks a bit strange when it reflects off them.", { south: ["grave"], north: ["inner", "Glowing crystal", "Too dark. A crystal could glow, if something made it stick together."] }),
   inner: R("Crystal Caves", "Inner Gate", "Big ahh stone blocking your path. You feel pissed.", { south: ["crystal"], north: ["reflect", "Sticky key", "The lock is broken. A sticky key might catch."] },
     [["Gate", { need: ["Sticky key"], no: "The lock is broken. Just great. I think a key with something err.. prolly sticky to catch the locks inside.", flag: "inner", say: "Wow! It actually worked. Gates slide open." }]]),
@@ -200,11 +171,11 @@ const rooms = {
      ["Pale blue crystal", { give: ["Memory lens"], say: "The light bends and reveals Kev's monocle!" }]]),
   meadow: R("Lantern Meadow", "Soft Glow", "Tall, soft grass surrounds a stone pedestal. Hundreds of tiny yellow lights float.",
     { south: ["force"], north: ["study", "study", "The path is hidden. The pedestal is waiting."] },
-    [["Fireflies", { need: ["Empty jar"], no: "Don't ask but, use the bucket somehow.", give: ["Jar of fireflies"], say: "Caught a bunch of fireflies in the bucket!!" }],
-     ["Pedestal", { need: ["Mended photograph", "music box"], no: "Memories and songs!", flag: "study", say: "A path lights up to the north.", think: "The pedestal requests of a mended photograph and a music box? Bet." }]]),
+    [["Fireflies", { need: ["Empty jar"], no: "You need an empty jar. Maybe use up that goo first.", give: ["Jar of fireflies"], say: "Caught a bunch of fireflies in the jar!!" }],
+     ["Pedestal", { need: ["Mended photograph", "music box"], no: "fix that photograph with something unexpected and music pls!", flag: "study", say: "A path lights up to the north.", think: "The pedestal requests of a mended photograph and a music box? Bet." }]]),
   study: R("Quiet Study", "Kev's Study Room", "a sign that says kev's study room. that helps. huh huhhuh blah blah and then there a wooden desk, books for aesthetic anndd a small chest? what the a dark drawer too", { south: ["meadow"] },
-    [["Dark drawer", { need: ["Jar of fireflies"], no: "Too dark.", flag: "drawer", say: "A note: Yo kev was here -kev from 3094... OH RIGHT WAIT, eh hehe ehem... [chad voice] The chest holds the key you seek..." }],
-     ["Sealed chest", { need: ["Memory key", "drawer"], no: "Check the dark drawer, and bring a key made of memories.", end: true, say: "The truth will come forth where it always stood." }]])
+    [["Dark drawer", { need: ["Jar of fireflies"], no: "Too dark.", give: ["Memory key"], say: "A note: Yo kev was here -kev from 3094... OH RIGHT WAIT, eh hehe ehem... [chad voice] The chest holds the key you seek... You found the Memory key!" }],
+     ["Sealed chest", { need: ["Memory key"], no: "Check the dark drawer for a key made of memories.", give: ["Extravagant Key"], say: "Inside is an Extravagant Key. The truth will come forth where it always stood." }]])
 };
 
 function startGame() {
@@ -216,9 +187,18 @@ function startGame() {
   showRoom("start");
 }
 
+// The Elegant key vanishes once it has opened BOTH the attic and the music box
+function retireKey() {
+  if (!visited.attic || !flags["made Broken music box"]) return;
+  inventory = inventory.filter(i => i !== "Elegant key");
+  selected = selected.filter(i => i !== "Elegant key");
+  flags["Elegant key"] = true; // attic stays unlocked
+}
+
 function showRoom(id) {
   currentRoom = id;
   visited[id] = true;
+  retireKey();
   const r = rooms[id];
   $("location-name").textContent = r.loc;
   $("map-title").textContent = r.sub;
@@ -235,18 +215,12 @@ function showRoom(id) {
   setMsg("");
 }
 
-function consumeItem(itemName) {
-  if (MAX_USES[itemName] === Infinity) return; 
-  itemUses[itemName] = (itemUses[itemName] || 0) + 1;
-  const max = MAX_USES[itemName] || 1;
-  
-  if (itemUses[itemName] >= max) {
-    inventory = inventory.filter(i => i !== itemName);
-    selected = selected.filter(i => i !== itemName);
-    
-    if (itemName === "Jar of something sticky") {
-      inventory.push("Empty jar");
-    }
+function consumeItem(name) {
+  if (MAX_USES[name] === Infinity) return;
+  itemUses[name] = (itemUses[name] || 0) + 1;
+  if (itemUses[name] >= (MAX_USES[name] || 1)) {
+    inventory = inventory.filter(i => i !== name);
+    selected = selected.filter(i => i !== name);
   }
 }
 
@@ -254,21 +228,13 @@ function interact(key, t) {
   if (t.need) {
     if (!t.need.every(have)) return setMsg(t.no);
     t.need.forEach(consumeItem);
-    
-    if (t.need.includes("Sticky shovel")) {
-      if (!inventory.includes("Shovel")) inventory.push("Shovel");
-    }
   }
-  
   if (t.end) return startEnding();
-  
   clicks[key] = (clicks[key] || 0) + 1;
   if (t.clicks && clicks[key] < t.clicks) return setMsg("Pulling... (" + clicks[key] + "/" + t.clicks + ")");
-  
   if (t.give) inventory.push(...t.give);
   if (t.flag) flags[t.flag] = true;
   if (t.give || t.flag) flags[key] = true;
-  
   showRoom(currentRoom);
   setMsg(t.say || "Picked up: " + t.give.join(", "));
   if (t.think) think(t.think);
@@ -332,10 +298,13 @@ function toggleMusic() {
   $("music").textContent = "Music: on";
 }
 
+const gooItems = ["Sticky rope", "Sticky shovel", "Sticky key", "Glowing crystal"];
+const gooLeft = () => gooItems.filter(n => !flags["made " + n]).length;
+
 function updateInv() {
   $("inv-slots").replaceChildren(...inventory.map(item => {
     const el = document.createElement("button");
-    el.textContent = item;
+    el.textContent = item === "Jar of something sticky" ? `${item} (${gooLeft()}/4 uses)` : item;
     if (selected.includes(item)) el.className = "selected";
     el.onclick = () => {
       if (selected.includes(item)) selected = selected.filter(i => i !== item);
@@ -347,39 +316,42 @@ function updateInv() {
 }
 
 const recipes = [
-  ["Empty flashlight", "Batteries", "Working flashlight"], 
-  ["Long vine", "Jar of something sticky", "Sticky rope"], 
-  ["Bucket", "Jar of something sticky", "Sticky bucket"], 
+  ["Empty flashlight", "Batteries", "Working flashlight"],
+  ["Long vine", "Jar of something sticky", "Sticky rope"],
   ["Shovel", "Jar of something sticky", "Sticky shovel"],
-  ["Working flashlight", "Long vine", "Lighted rope"], 
+  ["Working flashlight", "Long vine", "Lighted rope"],
   ["Rusty Key", "Jar of something sticky", "Sticky key"],
-  ["Crystal shard", "Jar of something sticky", "Glowing crystal"], 
+  ["Crystal shard", "Jar of something sticky", "Glowing crystal"],
   ["Torn photograph", "Soft ribbon", "Mended photograph"],
   ["Locked music box", "Elegant key", "Broken music box"],
-  ["Broken music box", "Crystal shard", "music box"], 
-  ["Sticky rope", "Shovel", "Grappling shovel"], 
-  ["Memory lens", "Old letter", "Memory key"]
+  ["Broken music box", "Glowing crystal", "music box"],
+  ["Sticky rope", "Shovel", "Grappling shovel"],
 ];
 
 function combineItems() {
   if (selected.length !== 2) return setMsg("Select two items.");
   const found = recipes.find(([a, b]) => selected.includes(a) && selected.includes(b));
   if (!found) return setMsg("Nothing happens.");
-  if (inventory.includes(found[2])) return setMsg("You already made that.");
-
+  const made = found[2];
+  if (flags["made " + made]) return setMsg("You already made that.");
   consumeItem(found[0]);
   consumeItem(found[1]);
-
-  inventory.push(found[2]);
+  inventory.push(made);
+  flags["made " + made] = true;
+  if (gooLeft() === 0 && inventory.includes("Jar of something sticky")) {
+    inventory = inventory.filter(i => i !== "Jar of something sticky");
+    inventory.push("Empty jar");
+  }
   selected = [];
+  retireKey();
   updateInv();
-  setMsg("Created: " + found[2]);
+  setMsg(made === "Glowing crystal" ? "Don't ask questions. Follow the flow that it makes a glowing crystal." : "Created: " + made + (gooItems.includes(made) ? ". Jar uses left: " + gooLeft() + "/4" : ""));
 }
 
 function inspectItem() {
   if (selected.length !== 1) return setMsg("Select one item.");
-  const hints = { 
-    "Empty flashlight": "It's a standard metal flashlight, but it feels surprisingly light. I'm not sure why someone would leave it here without power.", 
+  const hints = {
+    "Empty flashlight": "It's a standard metal flashlight, but it feels surprisingly light. I'm not sure why someone would leave it here without power.",
     "Batteries": "Two small, heavy cylinders. They look old, but maybe they still have some charge left.",
     "Working flashlight": "The beam is bright and cuts through the darkness perfectly. It feels good to have some light down here.",
     "Jar of something sticky": "It's a jar of thick, clear goo. It sticks to my fingers and won't come off. I have no idea what this is made of.",
@@ -387,9 +359,8 @@ function inspectItem() {
     "Sticky shovel": "The shovel is covered in that weird clear goo. It looks ridiculous, but the sticky side might grab onto things better.",
     "Torn photograph": "It's an old photo ripped in half. I can see two people laughing, but I don't recognize their faces. Why would someone tear this?",
     "Bucket": "A red plastic bucket. It has a few scratches on the side, but it's still solid. I wonder what I could carry in this.",
-    "Sticky bucket": "The inside of the bucket is coated in that thick goo. It looks disgusting, but it might be useful for catching something slippery.",
     "Elegant key": "A beautiful, silver key with fancy curves. It looks too clean for this dirty forest. It must open something important.",
-    "Sticky key": "I put the sticky goo on the elegant key. It looks completely ruined now. I really hope this actually works.",
+    "Sticky key": "I put the sticky goo on the rusty key. It looks completely ruined now. I really hope this actually works.",
     "Long vine": "A thick, green plant stem. It's surprisingly strong and flexible. It feels like a natural rope.",
     "Sticky rope": "The vine is covered in the clear goo. It's incredibly sticky now. I could probably use this to climb or grab things.",
     "Lighted rope": "I tied the flashlight to the vine. It's a bit clumsy, but it gives me a portable light source. This will help in dark places.",
@@ -403,7 +374,7 @@ function inspectItem() {
     "Glowing crystal": "The crystal shard is covered in sticky goo and it's glowing! It gives off a soft blue light. This is actually really pretty.",
     "Old letter": "The paper is yellow and the ink is faded. I can only read a few words. It feels like I'm reading someone's private secret.",
     "Memory lens": "It looks like a monocle, but the glass is strange. When I look through it, the world looks a bit blurry. It must be for seeing hidden things.",
-    "Memory key": "The letter and the lens combined into this strange key. It doesn't look like metal. It feels like it's made of solidified light.",
+    "Memory key": "A strange key from the dark drawer. It doesn't look like metal. It feels like it's made of solidified light.",
     "Empty jar": "The jar is completely empty now. The sticky goo is gone. It's just a regular glass jar... maybe I can put something inside it?",
     "Jar of fireflies": "The glass jar is full of tiny, blinking lights. They move around quickly. It's like holding a piece of the night sky.",
     "Rusty Key": "A heavy, oxidized key. It looks like it's been buried in the dirt for years. It smells like old metal.",
@@ -411,16 +382,6 @@ function inspectItem() {
   };
   setMsg(hints[selected[0]] || selected[0] + ". Feels like it belongs to a memory.");
 }
-
-const LETTERS = {
-  "Cob": "Hello Cob. I may not say this much, but I treasure you and everyone else with all my heart no matter the time. Y'know it's kinda crazy that we have never argued over anything bad... I think anyways lol. All our arguments were on games.\nRight, as I was saying. Everyone is in my treasure cove of memories fr fr. I value our friendship a lot and you as a person. I am grateful for our meeting to make such great memories with everyone else. Idk what else to say but this lowkey my first time trying smthn like this. It always makes me happy when I hear your stories too.\nAnyways, I don't say this enough, my life is better because you're in it. I can't imagine stuff without sometimes, I had these thoughts a couple times lol. ALRIGHT BYE TWIN TWINION RINGS (I hope you got the message of being in the past present and future..) i cant write emojis here cuz it shows weird text, lotta hearts, fire, sprinkles, donuts, and motor flame",
-  "Dande": "Hey dande how's it going with your life? We used to play so much when we were little then life changed. But that doesn't mean our friendship deteriorates. I value our friendship so much, i dont think i say this often, but thank you for being in my life. You and the others are the shining rays that always make my day. The days on where I was sad (i don't vent but there were days i was sad but hearing your guys' voices remove it all), the days i were happy, and neutral or whatever... erm yeah. As I was saying. You're an amazing person. It's a gift to have you and everyone else. Thank you. (not that good at writing heartwarming messages... :sob:) anyways, i hope you got the message of the past present future thing!! no hints you can interpret it the way you want",
-  "Eshav": "Heyy eshav, I usually don't say this or never at all, but I cherish you and each and one of my memories. Even the ones I forgot, maybe. Our friendship is something I greatly value and you as a person. I always think of that day we met in that game. You are the anchor to me meeting everyone else. I can't imagine my life without you and the others. Just know you're always an important person in my heart (no homo)\nIt's crazy to think, but, I don't think we've argued seriously and had a breakup!!!!!! Isn't that awesome!!!\nAnyways lol, thank you for taking the time or thank you for making me expect great memories every time i wake up as a kid to play games. I hope you got the message of being in the past present and future.. not giving any hints u can interpret it",
-  "Dhomei": "Ay big dawg. I don't say this enough, but I should. Out of everyone, you're the person I have the most things in common. Our friendship is of top quality, something you find in dreams for other people. I cherish you very much (no homo twin). And the only person who'd compete with me as much as you want in games. Wonderful memories were made. The workouts we've done for motivation and allat stuff bro, it was all us. Like the fire to inspire. I don't show as much as I act. I am glad you're in my life. I wish you the best in everything. I hope you got the message of being in the past present and future. not giving any hints u can interpret it. Aight big dawg, peace out",
-  "Dylan": "Wassup dyl do. Nah I'm playing. Anyways, Dylan I do not say this often, and this will be the first time I'm also saying this hehe. You are like a rare artifact. Our bond grows even if we don't play together. This is a special friendship (no homo im straight). Our friendship is of UTMOST value. The bedwars sessions we've played, brawl stars, and doodle world battles are something I used to look forward to everyday. That brang a lot of light in my life, not many people have friends that can play everyday. And boy am I glad to have everyone and the opportunities for everything great and amazing memories. It's a big deal, and I truly love you guys. Lowkey I hope you get the message of being in the past present, and future. not giving any hints u can interpret it (as you can see.. i am not used to writing shit like this)",
-  "Hannah": "Hey twin, I don't say this at all, or I don't say this often... lowkey one of the two. We've had our differences, our ups and downs, but in the end our friendship is of utmost significance and stands strong. No idea how, but I am glad it did. You are now the person I talk to the most out of anyone, I value a lot and our friendship more than I show (i think). The memories we've made, the games we've played, the conversations we've had, I'm glad we made them all whether negative.. (i THINK) and positive!!!!! Man am I glad to have you and everyone else. It's truly a gift. Right so, i cant write emojis here cuz it shows weird text 3 hearts sparkles cupcakes and rainbows. I hope you get the message of being in the past present, and future. not giving any hints u can interpret it",
-  "Cheesy eg": "hey eg, I know we haven't been friends for a long time, but I value our friendship a lot more than I show. While we may not be as close as the others, I still value on the same level as them (i am THAT open to you idk how you're just awesome like that) As I was saying, the memories we have may not be much but just know they're very welcome to stay in my brain fr fr!! (if i dont forget) and that i am always here to talk to you! lots of heart emojis cat emojis insert (i cant put emojis for some reason) you're of high priority to me.. :eyes: aight love you twin (you got the message of the past present future? :eyes:)"
-};
 
 let endingStep = 0;
 
@@ -437,20 +398,19 @@ function startEnding() {
 
 function advanceEnding() {
   if (endingStep === 0) {
-    setMsg("Hey, kevin wasn't actually kidnapped. He planned this all. He wanted to make something great.");
+    setMsg("The lock clicks open. Behind the gate is a quiet bench with random letters scratched on 7 trees? Hey, kevin wasn't actually kidnapped. He planned this all. He wanted to make something great.");
     endingStep++;
   } else if (endingStep === 1) {
     setMsg("Right, here's the letter he had for you. It's a heartwarming message! There's one for each of you, I think this one is yours.");
     endingStep++;
     $("next-btn").textContent = "Read Letter";
-  } else if (endingStep === 2) {
+  } else {
     inventory = [];
     selected = [];
     $("text-box").textContent = "";
     setMsg("");
     $("next-btn").hidden = true;
     $("game-screen").hidden = true;
-    
     $("letter-title").textContent = `A letter for ${currentChar}`;
     $("letter-text").textContent = LETTERS[currentChar] || "A blank letter.";
     $("letter-container").style.display = "block";
